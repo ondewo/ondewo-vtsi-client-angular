@@ -89906,6 +89906,13 @@ export declare enum StreamEndReason {
   STREAM_END_REASON_PROJECT_DELETED = 5,
   STREAM_END_REASON_SERVER_SHUTDOWN = 6
 }
+export declare enum CampaignOutcomeAggregation {
+  CAMPAIGN_OUTCOME_AGGREGATION_UNSPECIFIED = 0,
+  CAMPAIGN_OUTCOME_AGGREGATION_AVERAGE = 1,
+  CAMPAIGN_OUTCOME_AGGREGATION_MEDIAN = 2,
+  CAMPAIGN_OUTCOME_AGGREGATION_SUM = 3,
+  CAMPAIGN_OUTCOME_AGGREGATION_COUNT = 4
+}
 /**
  * Message implementation for ondewo.vtsi.Campaign
  */
@@ -89956,6 +89963,7 @@ export declare class Campaign implements GrpcMessage {
   private _campaignCallersTruncated;
   private _callingWindow?;
   private _outsideCallingWindow;
+  private _outcomeConfigurations?;
   /**
    * Message constructor. Initializes the properties and applies default Protobuf values if necessary
    * @param _value initial values object or instance of Campaign to deeply clone from
@@ -90007,6 +90015,8 @@ export declare class Campaign implements GrpcMessage {
   set callingWindow(value: CampaignCallingWindow | undefined);
   get outsideCallingWindow(): boolean;
   set outsideCallingWindow(value: boolean);
+  get outcomeConfigurations(): CampaignOutcomeConfiguration[] | undefined;
+  set outcomeConfigurations(value: CampaignOutcomeConfiguration[] | undefined);
   /**
    * Serialize message to binary data
    * @param instance message instance
@@ -90055,6 +90065,7 @@ export declare namespace Campaign {
     campaignCallersTruncated: boolean;
     callingWindow?: CampaignCallingWindow.AsObject;
     outsideCallingWindow: boolean;
+    outcomeConfigurations?: CampaignOutcomeConfiguration.AsObject[];
   }
   /**
    * Protobuf JSON representation for Campaign
@@ -90083,6 +90094,7 @@ export declare namespace Campaign {
     campaignCallersTruncated: boolean;
     callingWindow: CampaignCallingWindow.AsProtobufJSON | null;
     outsideCallingWindow: boolean;
+    outcomeConfigurations: CampaignOutcomeConfiguration.AsProtobufJSON[] | null;
   }
 }
 /**
@@ -90241,6 +90253,480 @@ export declare namespace CallingWindowSlot {
     dayOfWeek: string;
     startMinute: number;
     endMinute: number;
+  }
+}
+/**
+ * Message implementation for ondewo.vtsi.CampaignOutcomeConfiguration
+ */
+export declare class CampaignOutcomeConfiguration implements GrpcMessage {
+  static id: string;
+  /**
+   * Deserialize binary data to message
+   * @param instance message instance
+   */
+  static deserializeBinary(bytes: ByteSource): CampaignOutcomeConfiguration;
+  /**
+   * Check all the properties and set default protobuf values if necessary
+   * @param _instance message instance
+   */
+  static refineValues(_instance: CampaignOutcomeConfiguration): void;
+  /**
+   * Deserializes / reads binary message into message instance using provided binary reader
+   * @param _instance message instance
+   * @param _reader binary reader instance
+   */
+  static deserializeBinaryFromReader(_instance: CampaignOutcomeConfiguration, _reader: BinaryReader): void;
+  /**
+   * Serializes a message to binary format using provided binary reader
+   * @param _instance message instance
+   * @param _writer binary writer instance
+   */
+  static serializeBinaryToWriter(_instance: CampaignOutcomeConfiguration, _writer: BinaryWriter): void;
+  private _displayName;
+  private _aggregation;
+  private _specificIntents?;
+  private _regexUserInput?;
+  private _regexBotAnswer?;
+  private _matchedParameterValue?;
+  private _llmAnalysis?;
+  private _rule;
+  /**
+   * Message constructor. Initializes the properties and applies default Protobuf values if necessary
+   * @param _value initial values object or instance of CampaignOutcomeConfiguration to deeply clone from
+   */
+  constructor(_value?: RecursivePartial<CampaignOutcomeConfiguration.AsObject>);
+  get displayName(): string;
+  set displayName(value: string);
+  get aggregation(): CampaignOutcomeAggregation;
+  set aggregation(value: CampaignOutcomeAggregation);
+  get specificIntents(): CampaignOutcomeIntents | undefined;
+  set specificIntents(value: CampaignOutcomeIntents | undefined);
+  get regexUserInput(): CampaignOutcomeRegex | undefined;
+  set regexUserInput(value: CampaignOutcomeRegex | undefined);
+  get regexBotAnswer(): CampaignOutcomeRegex | undefined;
+  set regexBotAnswer(value: CampaignOutcomeRegex | undefined);
+  get matchedParameterValue(): CampaignOutcomeParameterValue | undefined;
+  set matchedParameterValue(value: CampaignOutcomeParameterValue | undefined);
+  get llmAnalysis(): CampaignOutcomeLlmAnalysis | undefined;
+  set llmAnalysis(value: CampaignOutcomeLlmAnalysis | undefined);
+  get rule(): CampaignOutcomeConfiguration.RuleCase;
+  /**
+   * Serialize message to binary data
+   * @param instance message instance
+   */
+  serializeBinary(): any;
+  /**
+   * Cast message to standard JavaScript object (all non-primitive values are deeply cloned)
+   */
+  toObject(): CampaignOutcomeConfiguration.AsObject;
+  /**
+   * Convenience method to support JSON.stringify(message), replicates the structure of toObject()
+   */
+  toJSON(): CampaignOutcomeConfiguration.AsObject;
+  /**
+   * Cast message to JSON using protobuf JSON notation: https://developers.google.com/protocol-buffers/docs/proto3#json
+   * Attention: output differs from toObject() e.g. enums are represented as names and not as numbers, Timestamp is an ISO Date string format etc.
+   * If the message itself or some of descendant messages is google.protobuf.Any, you MUST provide a message pool as options. If not, the messagePool is not required
+   */
+  toProtobufJSON(options?: ToProtobufJSONOptions): CampaignOutcomeConfiguration.AsProtobufJSON;
+}
+export declare namespace CampaignOutcomeConfiguration {
+  /**
+   * Standard JavaScript object representation for CampaignOutcomeConfiguration
+   */
+  interface AsObject {
+    displayName: string;
+    aggregation: CampaignOutcomeAggregation;
+    specificIntents?: CampaignOutcomeIntents.AsObject;
+    regexUserInput?: CampaignOutcomeRegex.AsObject;
+    regexBotAnswer?: CampaignOutcomeRegex.AsObject;
+    matchedParameterValue?: CampaignOutcomeParameterValue.AsObject;
+    llmAnalysis?: CampaignOutcomeLlmAnalysis.AsObject;
+  }
+  /**
+   * Protobuf JSON representation for CampaignOutcomeConfiguration
+   */
+  interface AsProtobufJSON {
+    displayName: string;
+    aggregation: string;
+    specificIntents: CampaignOutcomeIntents.AsProtobufJSON | null;
+    regexUserInput: CampaignOutcomeRegex.AsProtobufJSON | null;
+    regexBotAnswer: CampaignOutcomeRegex.AsProtobufJSON | null;
+    matchedParameterValue: CampaignOutcomeParameterValue.AsProtobufJSON | null;
+    llmAnalysis: CampaignOutcomeLlmAnalysis.AsProtobufJSON | null;
+  }
+  enum RuleCase {
+    none = 0,
+    specificIntents = 1,
+    regexUserInput = 2,
+    regexBotAnswer = 3,
+    matchedParameterValue = 4,
+    llmAnalysis = 5
+  }
+}
+/**
+ * Message implementation for ondewo.vtsi.CampaignOutcomeIntents
+ */
+export declare class CampaignOutcomeIntents implements GrpcMessage {
+  static id: string;
+  /**
+   * Deserialize binary data to message
+   * @param instance message instance
+   */
+  static deserializeBinary(bytes: ByteSource): CampaignOutcomeIntents;
+  /**
+   * Check all the properties and set default protobuf values if necessary
+   * @param _instance message instance
+   */
+  static refineValues(_instance: CampaignOutcomeIntents): void;
+  /**
+   * Deserializes / reads binary message into message instance using provided binary reader
+   * @param _instance message instance
+   * @param _reader binary reader instance
+   */
+  static deserializeBinaryFromReader(_instance: CampaignOutcomeIntents, _reader: BinaryReader): void;
+  /**
+   * Serializes a message to binary format using provided binary reader
+   * @param _instance message instance
+   * @param _writer binary writer instance
+   */
+  static serializeBinaryToWriter(_instance: CampaignOutcomeIntents, _writer: BinaryWriter): void;
+  private _intents?;
+  /**
+   * Message constructor. Initializes the properties and applies default Protobuf values if necessary
+   * @param _value initial values object or instance of CampaignOutcomeIntents to deeply clone from
+   */
+  constructor(_value?: RecursivePartial<CampaignOutcomeIntents.AsObject>);
+  get intents(): CampaignOutcomeIntent[] | undefined;
+  set intents(value: CampaignOutcomeIntent[] | undefined);
+  /**
+   * Serialize message to binary data
+   * @param instance message instance
+   */
+  serializeBinary(): any;
+  /**
+   * Cast message to standard JavaScript object (all non-primitive values are deeply cloned)
+   */
+  toObject(): CampaignOutcomeIntents.AsObject;
+  /**
+   * Convenience method to support JSON.stringify(message), replicates the structure of toObject()
+   */
+  toJSON(): CampaignOutcomeIntents.AsObject;
+  /**
+   * Cast message to JSON using protobuf JSON notation: https://developers.google.com/protocol-buffers/docs/proto3#json
+   * Attention: output differs from toObject() e.g. enums are represented as names and not as numbers, Timestamp is an ISO Date string format etc.
+   * If the message itself or some of descendant messages is google.protobuf.Any, you MUST provide a message pool as options. If not, the messagePool is not required
+   */
+  toProtobufJSON(options?: ToProtobufJSONOptions): CampaignOutcomeIntents.AsProtobufJSON;
+}
+export declare namespace CampaignOutcomeIntents {
+  /**
+   * Standard JavaScript object representation for CampaignOutcomeIntents
+   */
+  interface AsObject {
+    intents?: CampaignOutcomeIntent.AsObject[];
+  }
+  /**
+   * Protobuf JSON representation for CampaignOutcomeIntents
+   */
+  interface AsProtobufJSON {
+    intents: CampaignOutcomeIntent.AsProtobufJSON[] | null;
+  }
+}
+/**
+ * Message implementation for ondewo.vtsi.CampaignOutcomeIntent
+ */
+export declare class CampaignOutcomeIntent implements GrpcMessage {
+  static id: string;
+  /**
+   * Deserialize binary data to message
+   * @param instance message instance
+   */
+  static deserializeBinary(bytes: ByteSource): CampaignOutcomeIntent;
+  /**
+   * Check all the properties and set default protobuf values if necessary
+   * @param _instance message instance
+   */
+  static refineValues(_instance: CampaignOutcomeIntent): void;
+  /**
+   * Deserializes / reads binary message into message instance using provided binary reader
+   * @param _instance message instance
+   * @param _reader binary reader instance
+   */
+  static deserializeBinaryFromReader(_instance: CampaignOutcomeIntent, _reader: BinaryReader): void;
+  /**
+   * Serializes a message to binary format using provided binary reader
+   * @param _instance message instance
+   * @param _writer binary writer instance
+   */
+  static serializeBinaryToWriter(_instance: CampaignOutcomeIntent, _writer: BinaryWriter): void;
+  private _name;
+  private _displayName;
+  /**
+   * Message constructor. Initializes the properties and applies default Protobuf values if necessary
+   * @param _value initial values object or instance of CampaignOutcomeIntent to deeply clone from
+   */
+  constructor(_value?: RecursivePartial<CampaignOutcomeIntent.AsObject>);
+  get name(): string;
+  set name(value: string);
+  get displayName(): string;
+  set displayName(value: string);
+  /**
+   * Serialize message to binary data
+   * @param instance message instance
+   */
+  serializeBinary(): any;
+  /**
+   * Cast message to standard JavaScript object (all non-primitive values are deeply cloned)
+   */
+  toObject(): CampaignOutcomeIntent.AsObject;
+  /**
+   * Convenience method to support JSON.stringify(message), replicates the structure of toObject()
+   */
+  toJSON(): CampaignOutcomeIntent.AsObject;
+  /**
+   * Cast message to JSON using protobuf JSON notation: https://developers.google.com/protocol-buffers/docs/proto3#json
+   * Attention: output differs from toObject() e.g. enums are represented as names and not as numbers, Timestamp is an ISO Date string format etc.
+   * If the message itself or some of descendant messages is google.protobuf.Any, you MUST provide a message pool as options. If not, the messagePool is not required
+   */
+  toProtobufJSON(options?: ToProtobufJSONOptions): CampaignOutcomeIntent.AsProtobufJSON;
+}
+export declare namespace CampaignOutcomeIntent {
+  /**
+   * Standard JavaScript object representation for CampaignOutcomeIntent
+   */
+  interface AsObject {
+    name: string;
+    displayName: string;
+  }
+  /**
+   * Protobuf JSON representation for CampaignOutcomeIntent
+   */
+  interface AsProtobufJSON {
+    name: string;
+    displayName: string;
+  }
+}
+/**
+ * Message implementation for ondewo.vtsi.CampaignOutcomeRegex
+ */
+export declare class CampaignOutcomeRegex implements GrpcMessage {
+  static id: string;
+  /**
+   * Deserialize binary data to message
+   * @param instance message instance
+   */
+  static deserializeBinary(bytes: ByteSource): CampaignOutcomeRegex;
+  /**
+   * Check all the properties and set default protobuf values if necessary
+   * @param _instance message instance
+   */
+  static refineValues(_instance: CampaignOutcomeRegex): void;
+  /**
+   * Deserializes / reads binary message into message instance using provided binary reader
+   * @param _instance message instance
+   * @param _reader binary reader instance
+   */
+  static deserializeBinaryFromReader(_instance: CampaignOutcomeRegex, _reader: BinaryReader): void;
+  /**
+   * Serializes a message to binary format using provided binary reader
+   * @param _instance message instance
+   * @param _writer binary writer instance
+   */
+  static serializeBinaryToWriter(_instance: CampaignOutcomeRegex, _writer: BinaryWriter): void;
+  private _pattern;
+  /**
+   * Message constructor. Initializes the properties and applies default Protobuf values if necessary
+   * @param _value initial values object or instance of CampaignOutcomeRegex to deeply clone from
+   */
+  constructor(_value?: RecursivePartial<CampaignOutcomeRegex.AsObject>);
+  get pattern(): string;
+  set pattern(value: string);
+  /**
+   * Serialize message to binary data
+   * @param instance message instance
+   */
+  serializeBinary(): any;
+  /**
+   * Cast message to standard JavaScript object (all non-primitive values are deeply cloned)
+   */
+  toObject(): CampaignOutcomeRegex.AsObject;
+  /**
+   * Convenience method to support JSON.stringify(message), replicates the structure of toObject()
+   */
+  toJSON(): CampaignOutcomeRegex.AsObject;
+  /**
+   * Cast message to JSON using protobuf JSON notation: https://developers.google.com/protocol-buffers/docs/proto3#json
+   * Attention: output differs from toObject() e.g. enums are represented as names and not as numbers, Timestamp is an ISO Date string format etc.
+   * If the message itself or some of descendant messages is google.protobuf.Any, you MUST provide a message pool as options. If not, the messagePool is not required
+   */
+  toProtobufJSON(options?: ToProtobufJSONOptions): CampaignOutcomeRegex.AsProtobufJSON;
+}
+export declare namespace CampaignOutcomeRegex {
+  /**
+   * Standard JavaScript object representation for CampaignOutcomeRegex
+   */
+  interface AsObject {
+    pattern: string;
+  }
+  /**
+   * Protobuf JSON representation for CampaignOutcomeRegex
+   */
+  interface AsProtobufJSON {
+    pattern: string;
+  }
+}
+/**
+ * Message implementation for ondewo.vtsi.CampaignOutcomeParameterValue
+ */
+export declare class CampaignOutcomeParameterValue implements GrpcMessage {
+  static id: string;
+  /**
+   * Deserialize binary data to message
+   * @param instance message instance
+   */
+  static deserializeBinary(bytes: ByteSource): CampaignOutcomeParameterValue;
+  /**
+   * Check all the properties and set default protobuf values if necessary
+   * @param _instance message instance
+   */
+  static refineValues(_instance: CampaignOutcomeParameterValue): void;
+  /**
+   * Deserializes / reads binary message into message instance using provided binary reader
+   * @param _instance message instance
+   * @param _reader binary reader instance
+   */
+  static deserializeBinaryFromReader(_instance: CampaignOutcomeParameterValue, _reader: BinaryReader): void;
+  /**
+   * Serializes a message to binary format using provided binary reader
+   * @param _instance message instance
+   * @param _writer binary writer instance
+   */
+  static serializeBinaryToWriter(_instance: CampaignOutcomeParameterValue, _writer: BinaryWriter): void;
+  private _contextName;
+  private _parameterName;
+  private _parameterValue;
+  /**
+   * Message constructor. Initializes the properties and applies default Protobuf values if necessary
+   * @param _value initial values object or instance of CampaignOutcomeParameterValue to deeply clone from
+   */
+  constructor(_value?: RecursivePartial<CampaignOutcomeParameterValue.AsObject>);
+  get contextName(): string;
+  set contextName(value: string);
+  get parameterName(): string;
+  set parameterName(value: string);
+  get parameterValue(): string;
+  set parameterValue(value: string);
+  /**
+   * Serialize message to binary data
+   * @param instance message instance
+   */
+  serializeBinary(): any;
+  /**
+   * Cast message to standard JavaScript object (all non-primitive values are deeply cloned)
+   */
+  toObject(): CampaignOutcomeParameterValue.AsObject;
+  /**
+   * Convenience method to support JSON.stringify(message), replicates the structure of toObject()
+   */
+  toJSON(): CampaignOutcomeParameterValue.AsObject;
+  /**
+   * Cast message to JSON using protobuf JSON notation: https://developers.google.com/protocol-buffers/docs/proto3#json
+   * Attention: output differs from toObject() e.g. enums are represented as names and not as numbers, Timestamp is an ISO Date string format etc.
+   * If the message itself or some of descendant messages is google.protobuf.Any, you MUST provide a message pool as options. If not, the messagePool is not required
+   */
+  toProtobufJSON(options?: ToProtobufJSONOptions): CampaignOutcomeParameterValue.AsProtobufJSON;
+}
+export declare namespace CampaignOutcomeParameterValue {
+  /**
+   * Standard JavaScript object representation for CampaignOutcomeParameterValue
+   */
+  interface AsObject {
+    contextName: string;
+    parameterName: string;
+    parameterValue: string;
+  }
+  /**
+   * Protobuf JSON representation for CampaignOutcomeParameterValue
+   */
+  interface AsProtobufJSON {
+    contextName: string;
+    parameterName: string;
+    parameterValue: string;
+  }
+}
+/**
+ * Message implementation for ondewo.vtsi.CampaignOutcomeLlmAnalysis
+ */
+export declare class CampaignOutcomeLlmAnalysis implements GrpcMessage {
+  static id: string;
+  /**
+   * Deserialize binary data to message
+   * @param instance message instance
+   */
+  static deserializeBinary(bytes: ByteSource): CampaignOutcomeLlmAnalysis;
+  /**
+   * Check all the properties and set default protobuf values if necessary
+   * @param _instance message instance
+   */
+  static refineValues(_instance: CampaignOutcomeLlmAnalysis): void;
+  /**
+   * Deserializes / reads binary message into message instance using provided binary reader
+   * @param _instance message instance
+   * @param _reader binary reader instance
+   */
+  static deserializeBinaryFromReader(_instance: CampaignOutcomeLlmAnalysis, _reader: BinaryReader): void;
+  /**
+   * Serializes a message to binary format using provided binary reader
+   * @param _instance message instance
+   * @param _writer binary writer instance
+   */
+  static serializeBinaryToWriter(_instance: CampaignOutcomeLlmAnalysis, _writer: BinaryWriter): void;
+  private _ccaiServiceName;
+  private _llmPrompt;
+  /**
+   * Message constructor. Initializes the properties and applies default Protobuf values if necessary
+   * @param _value initial values object or instance of CampaignOutcomeLlmAnalysis to deeply clone from
+   */
+  constructor(_value?: RecursivePartial<CampaignOutcomeLlmAnalysis.AsObject>);
+  get ccaiServiceName(): string;
+  set ccaiServiceName(value: string);
+  get llmPrompt(): string;
+  set llmPrompt(value: string);
+  /**
+   * Serialize message to binary data
+   * @param instance message instance
+   */
+  serializeBinary(): any;
+  /**
+   * Cast message to standard JavaScript object (all non-primitive values are deeply cloned)
+   */
+  toObject(): CampaignOutcomeLlmAnalysis.AsObject;
+  /**
+   * Convenience method to support JSON.stringify(message), replicates the structure of toObject()
+   */
+  toJSON(): CampaignOutcomeLlmAnalysis.AsObject;
+  /**
+   * Cast message to JSON using protobuf JSON notation: https://developers.google.com/protocol-buffers/docs/proto3#json
+   * Attention: output differs from toObject() e.g. enums are represented as names and not as numbers, Timestamp is an ISO Date string format etc.
+   * If the message itself or some of descendant messages is google.protobuf.Any, you MUST provide a message pool as options. If not, the messagePool is not required
+   */
+  toProtobufJSON(options?: ToProtobufJSONOptions): CampaignOutcomeLlmAnalysis.AsProtobufJSON;
+}
+export declare namespace CampaignOutcomeLlmAnalysis {
+  /**
+   * Standard JavaScript object representation for CampaignOutcomeLlmAnalysis
+   */
+  interface AsObject {
+    ccaiServiceName: string;
+    llmPrompt: string;
+  }
+  /**
+   * Protobuf JSON representation for CampaignOutcomeLlmAnalysis
+   */
+  interface AsProtobufJSON {
+    ccaiServiceName: string;
+    llmPrompt: string;
   }
 }
 /**
