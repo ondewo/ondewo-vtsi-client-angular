@@ -15,9 +15,9 @@ export
 # 		Variables
 ########################################################
 
-ONDEWO_VTSI_VERSION=9.6.0
+ONDEWO_VTSI_VERSION=9.7.0
 
-VTSI_API_GIT_BRANCH=tags/9.6.0
+VTSI_API_GIT_BRANCH=f7663a92027df06846b7e41a73b4a78e251312f5
 # Must name the tag the committed ondewo-proto-compiler submodule points at, otherwise
 # check_out_correct_submodule_versions checks the submodule BACK to the older tag.
 ONDEWO_PROTO_COMPILER_GIT_BRANCH=tags/5.17.0

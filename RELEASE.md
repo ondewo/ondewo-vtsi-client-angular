@@ -2,6 +2,21 @@
 
 *****************
 
+## Release ONDEWO VTSI Angular Client 9.7.0
+
+### New Features
+
+* [[OND233-463]](https://ondewo.atlassian.net/browse/OND233-463) `Campaign.outcomeConfigurations`: a campaign
+  stores the conversation outcomes a client calculates for its calls (`CampaignOutcomeConfiguration` with a
+  `displayName`, a `CampaignOutcomeAggregation` and one `rule`: `specificIntents`, `regexUserInput`,
+  `regexBotAnswer`, `matchedParameterValue` or `llmAnalysis`). The server stores the list and never evaluates it.
+  Updatable with the `update_mask` path `outcome_configurations`; `ListCampaigns` returns it only when its
+  `field_mask` names it.
+* Generated against ondewo-vtsi-api 9.7.0, which also carries 9.6.1's vendored nlu/s2t/t2s/sip protos (verbatim
+  upstream comments).
+
+*****************
+
 ## Release ONDEWO VTSI Angular Client 9.6.0
 
 ### New Features
