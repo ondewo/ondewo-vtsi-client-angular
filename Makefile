@@ -17,7 +17,9 @@ export
 
 ONDEWO_VTSI_VERSION=9.7.0
 
-VTSI_API_GIT_BRANCH=tags/9.7.0
+# Development pin (OND235-255): ondewo-vtsi-api feature/OND236-120-barge-in-cancel at 105fb25 = 9.7.0 plus the
+# vendored ondewo-s2t-api e1b0b31 (TranscribeRequestConfig.silero = 13). Back to tags/<version> at release.
+VTSI_API_GIT_BRANCH=105fb25529167cffa056da8d9dd5779f1f91d06c
 # Must name the tag the committed ondewo-proto-compiler submodule points at, otherwise
 # check_out_correct_submodule_versions checks the submodule BACK to the older tag.
 ONDEWO_PROTO_COMPILER_GIT_BRANCH=tags/5.17.0
