@@ -60,7 +60,7 @@ RELEASE_NOTES_BODY=perl -ne 'print if (/^\#+ Release ONDEWO VTSI Angular Client 
 GH_REPO_SLUG=ondewo/ondewo-vtsi-client-angular
 GH_REPO="https://github.com/${GH_REPO_SLUG}"
 DEVOPS_ACCOUNT_GIT=ondewo-devops-accounts
-DEVOPS_ACCOUNT_REPO?=git@bitbucket.org:ondewo/$(DEVOPS_ACCOUNT_GIT).git
+DEVOPS_ACCOUNT_REPO?=git@ssh.bitbucket.org:ondewo/$(DEVOPS_ACCOUNT_GIT).git
 # Shell prefix for a recipe line that needs a token: when a token is not already in the environment and
 # DEVOPS_ACCOUNT_DIR names a devops-accounts clone (the release driver hands over an absolute path), both
 # are read from it into THIS line's environment - never onto an argv, never printed. So release_preflight
